@@ -1,0 +1,23 @@
+# Data processing
+pandas>=2.2.0
+numpy>=1.26.0
+openpyxl>=3.1.2
+
+# Technical analysis
+ta>=0.11.0
+
+# Data visualization
+plotly>=5.24.0
+
+# Dashboard
+streamlit>=1.40.0
+
+# Testing
+pytest>=8.3.0
+
+# API connectivity (future integration)
+requests>=2.32.0
+websocket-client>=1.8.0
+
+# Configuration and environment variables
+python-dotenv>=1.0.1
