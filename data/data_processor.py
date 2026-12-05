@@ -1,6 +1,5 @@
 import pandas as pd
 from pathlib import Path
-import zipfile
 
 
 REQUIRED_COLUMNS = [
@@ -12,6 +11,9 @@ REQUIRED_COLUMNS = [
     "volume"
 ]
 
+EXCEL_EXTENSIONS = {".xlsx", ".xlsm"}
+CSV_EXTENSIONS = {".csv"}
+
 
 def load_market_data(file_path):
 
@@ -22,14 +24,26 @@ def load_market_data(file_path):
             f"Market data file not found: {file_path}"
         )
 
-    # Automatically detect Excel or CSV format
-    if zipfile.is_zipfile(file_path):
+    extension = file_path.suffix.lower()
 
-        df = pd.read_excel(file_path)
+    # Load Excel files
+    if extension in EXCEL_EXTENSIONS:
 
-    else:
+        df = pd.read_excel(
+            file_path,
+            engine="openpyxl"
+        )
+
+    # Load CSV files
+    elif extension in CSV_EXTENSIONS:
 
         df = pd.read_csv(file_path)
+
+    else:
+        raise ValueError(
+            f"Unsupported file format: {extension}. "
+            "Supported formats: .xlsx, .xlsm, .csv"
+        )
 
     # Standardize column names
     df.columns = (
@@ -120,4 +134,4 @@ def validate_market_data(df):
         (df["low"] <= df["close"])
     )
 
-    return valid_prices.all()
+    return bool(valid_prices.all())
